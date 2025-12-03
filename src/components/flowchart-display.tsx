@@ -28,37 +28,44 @@ export default function FlowchartDisplay({ flowchartHtml, isLoading }: Flowchart
 
   useEffect(() => {
     if (flowchartHtml && containerRef.current) {
-      containerRef.current.innerHTML = ''; // Clear previous content
-      const template = document.createElement('template');
-      template.innerHTML = flowchartHtml;
-      const content = template.content.cloneNode(true);
-      
-      const scriptElement = content.querySelector('script');
-      if(scriptElement) {
-        const newScript = document.createElement('script');
-        newScript.textContent = scriptElement.textContent;
-        content.appendChild(newScript);
-        scriptElement.remove();
-      }
+      const container = containerRef.current;
+      container.innerHTML = ''; // Clear previous content
 
-      containerRef.current.appendChild(content);
+      // Create a temporary div to parse the incoming HTML
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = flowchartHtml;
+
+      // Find the script tag and extract its content
+      const scriptElement = tempDiv.querySelector('script');
+      const scriptContent = scriptElement?.textContent;
+      
+      // Remove the original script from the content to be injected
+      scriptElement?.remove();
+
+      // Append the HTML (SVG and button) to the container
+      while (tempDiv.firstChild) {
+        container.appendChild(tempDiv.firstChild);
+      }
+      
+      // If there was a script, create a new script element and append it
+      // This is the standard way to make scripts execute when added via innerHTML
+      if (scriptContent) {
+        const newScript = document.createElement('script');
+        newScript.textContent = scriptContent;
+        container.appendChild(newScript);
+      }
     }
   }, [flowchartHtml]);
 
 
   return (
     <Card className="h-80 md:h-96 w-full bg-background/70 p-4 overflow-auto flex items-center justify-center">
-        <div className="h-full w-full">
+        <div ref={containerRef} className="h-full w-full">
             {isLoading ? (
                 <LoadingMessage />
-            ) : flowchartHtml ? (
-                <div 
-                  ref={containerRef}
-                  className="w-full h-full flex items-center justify-center"
-                />
-            ) : (
+            ) : !flowchartHtml ? (
                 <Placeholder />
-            )}
+            ) : null}
         </div>
     </Card>
   );
