@@ -1,5 +1,4 @@
 import { Card } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
 import LogicNameDisplay from './logic-name-display';
 
 interface ExplanationDisplayProps {
@@ -8,19 +7,12 @@ interface ExplanationDisplayProps {
   isLoading: boolean;
 }
 
-const LoadingSkeleton = () => (
-  <div className="space-y-4">
-    <Skeleton className="h-8 w-1/2 mb-4" />
-    <Skeleton className="h-6 w-1/3" />
-    <Skeleton className="h-4 w-full" />
-    <Skeleton className="h-4 w-5/6" />
-    <div className="pt-4 space-y-4">
-        <Skeleton className="h-6 w-1/4" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-2/3" />
+const LoadingMessage = () => (
+    <div className="flex items-center justify-center h-full">
+        <div style={{color: '#6ee7ff', fontSize: '18px', fontWeight: 600, textAlign: 'center'}}>
+            Please wait… I'm analyzing the code logic.
+        </div>
     </div>
-  </div>
 );
 
 const Placeholder = () => (
@@ -36,7 +28,7 @@ export default function ExplanationDisplay({ explanation, logicName, isLoading }
     <Card className="h-80 md:h-96 w-full bg-background/70 p-4 overflow-y-auto">
         <div className="h-full">
             {isLoading ? (
-                <LoadingSkeleton />
+                <LoadingMessage />
             ) : explanation ? (
                 <>
                   {logicName && <LogicNameDisplay logicName={logicName} />}
