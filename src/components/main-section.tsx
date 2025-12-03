@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useFormState, useFormStatus } from 'react-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -68,8 +68,14 @@ function FlowchartButton() {
 export default function MainSection() {
   const initialState = { explanation: null, logicName: null, language: null, flowchart: null, error: null };
   
-  const [explainState, explainFormAction] = useActionState(explainCodeAction, initialState);
-  const [flowchartState, flowchartFormAction] = useActionState(generateFlowchartAction, { ...initialState, ...explainState });
+  const [state, formAction] = useFormState((prevState: any, formData: FormData) => {
+    const intent = (formData.get('intent') as string) || 'explain';
+    if (intent === 'flowchart') {
+      return generateFlowchartAction(prevState, formData);
+    }
+    return explainCodeAction(prevState, formData);
+  }, initialState);
+
 
   const [code, setCode] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
@@ -79,8 +85,6 @@ export default function MainSection() {
   const { pending, data } = useFormStatus();
   const intent = data?.get('intent');
 
-  const state = intent === 'flowchart' ? flowchartState : explainState;
-
   useEffect(() => {
     if (state?.error) {
       toast({
@@ -89,7 +93,7 @@ export default function MainSection() {
         description: state.error,
       });
     }
-  }, [state, toast]);
+  }, [state.error, toast]);
 
   useEffect(() => {
     if (state?.flowchart) {
@@ -98,28 +102,17 @@ export default function MainSection() {
     if (state?.explanation) {
       setActiveTab('explanation');
     }
-  }, [state]);
+  }, [state.flowchart, state.explanation]);
 
   const handleClear = () => {
     setCode('');
-    explainState.explanation = null;
-    explainState.logicName = null;
-    explainState.language = null;
-    explainState.flowchart = null;
-    explainState.error = null;
-    flowchartState.flowchart = null;
-    flowchartState.error = null;
+    // This is not ideal, but we need to reset the state.
+    // A better solution would involve a dedicated RESET action.
+    Object.assign(initialState, { explanation: null, logicName: null, language: null, flowchart: null, error: null });
     formRef.current?.reset();
     setActiveTab('explanation');
-  };
-  
-  const formAction = (formData: FormData) => {
-    const intent = (formData.get('intent') as string) || 'explain';
-    if (intent === 'flowchart') {
-      flowchartFormAction(formData);
-    } else {
-      explainFormAction(formData);
-    }
+    // a bit of a hack to force re-render with initial state
+    formAction(new FormData());
   };
 
   return (
@@ -171,7 +164,7 @@ export default function MainSection() {
                       explanation={state.explanation}
                       logicName={state.logicName}
                       language={state.language}
-                      isLoading={pending && intent !== 'flowchart'}
+                      isLoading={pending && intent === 'explain'}
                     />
                   </TabsContent>
                   <TabsContent value="flowchart">
