@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useRef, useState, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -37,7 +37,7 @@ function SubmitButton() {
 
 export default function MainSection() {
   const initialState = { explanation: null, error: null };
-  const [state, formAction] = useFormState(explainCodeAction, initialState);
+  const [state, formAction] = useActionState(explainCodeAction, initialState);
   const [code, setCode] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
   const { toast } = useToast();
@@ -54,7 +54,9 @@ export default function MainSection() {
 
   const handleClear = () => {
     setCode('');
+    // @ts-ignore
     state.explanation = null;
+    // @ts-ignore
     state.error = null;
     formRef.current?.reset();
   };
