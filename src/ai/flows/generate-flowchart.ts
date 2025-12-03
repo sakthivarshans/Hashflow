@@ -108,16 +108,17 @@ After the button, include this exact script block to handle the download. It is 
       const url = URL.createObjectURL(svgBlob);
 
       img.onload = function() {
-        // Use viewBox for sizing to get the full SVG content
         const viewBox = svgElement.getAttribute('viewBox').split(' ');
-        canvas.width = parseInt(viewBox[2]);
-        canvas.height = parseInt(viewBox[3]);
+        const viewBoxWidth = parseInt(viewBox[2]);
+        const viewBoxHeight = parseInt(viewBox[3]);
+
+        canvas.width = viewBoxWidth;
+        canvas.height = viewBoxHeight;
         
-        // Fill background
         ctx.fillStyle = svgElement.style.backgroundColor || '#020617';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         
-        ctx.drawImage(img, 0, 0);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
         
         const pngUrl = canvas.toDataURL('image/png');
