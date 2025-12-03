@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useRef, useState, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -68,7 +68,7 @@ function FlowchartButton() {
 export default function MainSection() {
   const initialState = { explanation: null, logicName: null, language: null, flowchart: null, error: null };
   
-  const [state, formAction] = useFormState((prevState: any, formData: FormData) => {
+  const [state, formAction] = useActionState((prevState: any, formData: FormData) => {
     const intent = (formData.get('intent') as string) || 'explain';
     if (intent === 'flowchart') {
       return generateFlowchartAction(prevState, formData);
