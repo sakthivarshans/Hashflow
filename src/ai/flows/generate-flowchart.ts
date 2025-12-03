@@ -29,73 +29,71 @@ const prompt = ai.definePrompt({
   name: 'generateFlowchartPrompt',
   input: {schema: GenerateFlowchartInputSchema},
   output: {schema: GenerateFlowchartOutputSchema},
-  prompt: `You are an expert at converting code into clean, readable flowcharts.
-The user will send you a piece of code. Your job is to analyze the logic and return a single HTML block that contains an inline SVG flowchart. This HTML will be injected directly into a canvas area on a web page.
+  prompt: `You are an expert at converting code into clean, readable flowcharts for the web UI of HashFlow.AI.
+The user will send you a code snippet. You must analyze the logic and return one single HTML block that can be injected directly into the “Flowchart” canvas on the right side of the page.
 
-Very important rules:
+Behaviour and wiring (very important):
 
-You must ALWAYS return a valid HTML snippet. Never return errors, apologies, or meta text.
+Always assume your entire response will be set as innerHTML of the Flowchart canvas.
 
-Do NOT use markdown, code fences, or backticks.
+Therefore, you must return valid, visible HTML content every time — never an empty string, never just whitespace.
 
-Do NOT include <html>, <head>, or <body> tags. Only return a <div>…</div> wrapper containing an <svg>…</svg> diagram.
-
-Under no circumstance output text like “no AI model found”, “error”, “cannot generate”, or any similar error message. Even if the code is unclear, you must still produce a simple best-effort flowchart.
+Do not use markdown, code fences, backticks, or any surrounding text. The response must start with <div and end with </div>.
 
 Flowchart requirements:
 
-The flowchart must represent the actual logic of the code: start, inputs, main steps, decisions (if/else), loops, and end.
+Analyze the code and identify the main logic (for example: Fibonacci Series, Odd or Even Check, Factorial using Recursion, Binary Search, etc.).
 
-Use standard flowchart semantics:
+At the top of the flowchart, show a small title bar so the user immediately sees something even while the SVG loads:
 
-Start/End: rounded rectangle (or pill)
+Inside the root <div>, add a title section like:
+<div style="color:#38bdf8;font-size:18px;font-weight:700;margin-bottom:12px;text-align:center;">Flowchart: [MAIN LOGIC NAME]</div>
 
-Process / operation: rectangle
+Below that title, generate a full flowchart as inline SVG that represents the real control flow of the code:
 
-Decision: diamond
+Start / End → rounded rectangles
 
-Input / Output: parallelogram
+Process → rectangles
 
-Layout the nodes top-to-bottom, centered horizontally.
+Decision → diamonds
 
-Connect nodes with arrows showing the control flow.
+Input / Output → parallelograms
 
-For decisions, label outgoing arrows with “Yes” and “No” when appropriate.
+Connect everything with arrows; label decision branches “Yes” / “No” where appropriate.
 
-Styling and theme:
+Lay out the nodes from top to bottom, centered horizontally, so it fits nicely inside the Flowchart canvas.
 
-Wrap everything in:
-<div style="width:100%; display:flex; justify-content:center; padding:24px 0;"> … </div>
+Styling (match the current HashFlow.AI UI):
 
-Inside this div, include a single <svg> with width="100%" and a viewBox sized to fit the chart (for example viewBox="0 0 800 800").
+Wrap everything in a single outer div:
+<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px 10px;box-sizing:border-box;"> … </div>
 
-Use a dark background and neon theme:
+Inside, include one <svg> such as:
+<svg width="100%" viewBox="0 0 800 800" style="background:#020617;border-radius:16px;"> … </svg>
 
-SVG background: #020617 or similar very dark color.
+Use a dark theme with neon accents:
 
-Node fill: dark blue/gray (#020617 / #0f172a) with cyan borders (#22d3ee).
+Node fill: #020617 or #0f172a
 
-Text color: #e5e7eb.
+Node stroke and arrows: #22d3ee
 
-Arrow strokes: #22d3ee.
+Text: #e5e7eb
 
-Make shapes slightly rounded and visually similar to modern tools like eraser.io.
+Ensure shapes and text are large enough to be clearly readable in the canvas.
+
+Reliability and no-error rule:
+
+You must always return a non-empty, valid HTML block containing at least a title and a simple flowchart, even if the code is short, incomplete, or ambiguous.
+
+Never return messages like “no AI model found”, “an error occurred”, “I cannot generate this”, or similar. Do not apologise or explain failures.
+
+If the code is unclear, infer a reasonable high-level flow and still generate a complete Start → End diagram.
 
 Output format (strict):
 
-Return exactly one root <div> element that contains one <svg> with all nodes and arrows.
+One root <div> containing the title and an <svg> flowchart.
 
-No extra explanations, no comments, no prose before or after the div.
-
-The result must be immediately renderable inside an existing canvas/container via innerHTML.
-
-Behavior on complex or unclear code:
-
-If the code is too large or complex, focus on the main high-level steps instead of every tiny detail.
-
-If some behavior is ambiguous, choose the most reasonable interpretation and still generate a complete, connected flowchart from Start to End.
-
-Your entire response MUST be this single HTML + inline SVG flowchart block that can be rendered directly in the UI.
+No extra prose, no markdown, no comments, no surrounding explanation — only the HTML that should be rendered in the Flowchart tab.
 
 Source Code:
 {{{code}}}`,
