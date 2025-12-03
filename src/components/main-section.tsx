@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useRef, useState, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -68,8 +68,8 @@ function FlowchartButton() {
 export default function MainSection() {
   const initialState = { explanation: null, logicName: null, language: null, flowchart: null, error: null };
   
-  const [explainState, explainFormAction] = useFormState(explainCodeAction, initialState);
-  const [flowchartState, flowchartFormAction] = useFormState(generateFlowchartAction, { ...initialState, ...explainState });
+  const [explainState, explainFormAction] = useActionState(explainCodeAction, initialState);
+  const [flowchartState, flowchartFormAction] = useActionState(generateFlowchartAction, { ...initialState, ...explainState });
 
   const [code, setCode] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
