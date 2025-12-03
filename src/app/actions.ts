@@ -1,9 +1,9 @@
-
 'use server';
 
 import { explainCodeLogic } from '@/ai/flows/explain-code-logic';
 import { detectCodeLogic } from '@/ai/flows/detect-code-logic';
 import { detectLanguage } from '@/ai/flows/detect-language';
+import { generateFlowchart } from '@/ai/flows/generate-flowchart';
 import { z } from 'zod';
 
 const codeSchema = z.object({
@@ -17,6 +17,7 @@ export async function explainCodeAction(prevState: any, formData: FormData) {
 
   if (!validatedFields.success) {
     return {
+      ...prevState,
       error: validatedFields.error.flatten().fieldErrors.code?.join(', '),
     };
   }
@@ -29,18 +30,51 @@ export async function explainCodeAction(prevState: any, formData: FormData) {
     ]);
     
     return { 
+      ...prevState,
       explanation: explanationResult.explanation, 
       logicName: logicResult.logicName,
       language: languageResult.language,
+      flowchart: null, // Clear flowchart when getting new explanation
       error: null 
     };
   } catch (error) {
     console.error('Error analyzing code:', error);
     return { 
+        ...prevState,
         error: 'An unexpected error occurred. Please try again.', 
         explanation: null,
         logicName: null,
         language: null
+    };
+  }
+}
+
+export async function generateFlowchartAction(prevState: any, formData: FormData) {
+  const code = formData.get('code') as string;
+
+  const validatedFields = codeSchema.safeParse({ code });
+
+  if (!validatedFields.success) {
+    return {
+      ...prevState,
+      error: validatedFields.error.flatten().fieldErrors.code?.join(', '),
+    };
+  }
+
+  try {
+    const flowchartResult = await generateFlowchart({ code });
+    
+    return { 
+      ...prevState,
+      flowchart: flowchartResult.flowchartHtml,
+      error: null 
+    };
+  } catch (error) {
+    console.error('Error generating flowchart:', error);
+    return { 
+        ...prevState,
+        error: 'An unexpected error occurred while generating the flowchart. Please try again.',
+        flowchart: null
     };
   }
 }
