@@ -36,7 +36,7 @@ function SubmitButton() {
 }
 
 export default function MainSection() {
-  const initialState = { explanation: null, logicName: null, error: null };
+  const initialState = { explanation: null, logicName: null, language: null, error: null };
   const [state, formAction] = useActionState(explainCodeAction, initialState);
   const [code, setCode] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
@@ -58,6 +58,8 @@ export default function MainSection() {
     state.explanation = null;
     // @ts-ignore
     state.logicName = null;
+    // @ts-ignore
+    state.language = null;
     // @ts-ignore
     state.error = null;
     formRef.current?.reset();
@@ -106,6 +108,7 @@ export default function MainSection() {
                 <ExplanationDisplay
                   explanation={state.explanation}
                   logicName={state.logicName}
+                  language={state.language}
                   isLoading={useFormStatus().pending}
                 />
               </div>

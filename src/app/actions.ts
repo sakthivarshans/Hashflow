@@ -3,6 +3,7 @@
 
 import { explainCodeLogic } from '@/ai/flows/explain-code-logic';
 import { detectCodeLogic } from '@/ai/flows/detect-code-logic';
+import { detectLanguage } from '@/ai/flows/detect-language';
 import { z } from 'zod';
 
 const codeSchema = z.object({
@@ -21,14 +22,16 @@ export async function explainCodeAction(prevState: any, formData: FormData) {
   }
 
   try {
-    const [explanationResult, logicResult] = await Promise.all([
+    const [explanationResult, logicResult, languageResult] = await Promise.all([
       explainCodeLogic({ code }),
       detectCodeLogic({ code }),
+      detectLanguage({ code }),
     ]);
     
     return { 
       explanation: explanationResult.explanation, 
       logicName: logicResult.logicName,
+      language: languageResult.language,
       error: null 
     };
   } catch (error) {
@@ -36,7 +39,8 @@ export async function explainCodeAction(prevState: any, formData: FormData) {
     return { 
         error: 'An unexpected error occurred. Please try again.', 
         explanation: null,
-        logicName: null 
+        logicName: null,
+        language: null
     };
   }
 }

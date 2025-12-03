@@ -1,9 +1,11 @@
 import { Card } from '@/components/ui/card';
 import LogicNameDisplay from './logic-name-display';
+import LanguageDisplay from './language-display';
 
 interface ExplanationDisplayProps {
   explanation: string | null;
   logicName: string | null;
+  language: string | null;
   isLoading: boolean;
 }
 
@@ -23,7 +25,7 @@ const Placeholder = () => (
   </div>
 );
 
-export default function ExplanationDisplay({ explanation, logicName, isLoading }: ExplanationDisplayProps) {
+export default function ExplanationDisplay({ explanation, logicName, language, isLoading }: ExplanationDisplayProps) {
   return (
     <Card className="h-80 md:h-96 w-full bg-background/70 p-4 overflow-y-auto">
         <div className="h-full">
@@ -31,6 +33,7 @@ export default function ExplanationDisplay({ explanation, logicName, isLoading }
                 <LoadingMessage />
             ) : explanation ? (
                 <>
+                  {language && <LanguageDisplay language={language} />}
                   {logicName && <LogicNameDisplay logicName={logicName} />}
                   <div 
                     className="prose prose-sm dark:prose-invert text-left text-muted-foreground [&_h3]:text-primary [&_h3]:font-semibold [&_h3]:text-base [&_h3]:mb-2 [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1"
