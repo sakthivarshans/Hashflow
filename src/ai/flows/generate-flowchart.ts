@@ -63,6 +63,21 @@ Connect everything with arrows; label decision branches “Yes” / “No” whe
 
 Lay out the nodes from top to bottom, centered horizontally, so it fits nicely inside the Flowchart canvas.
 
+Text wrapping (VERY IMPORTANT):
+
+Text inside shapes must never exceed the shape width.
+Keep each node label short and concise (ideally 3–6 words).
+If a description is long, split it into multiple lines.
+Whenever a label is longer than ~18–20 characters, automatically insert line breaks at spaces so it becomes multiple lines.
+In the SVG, you MUST render multi-line text using <text> with <tspan> children.
+Center every line of text horizontally within its shape (use text-anchor="middle" and set the 'x' attribute to the shape's center).
+Example for multi-line text:
+<text x="CENTER_X" y="CENTER_Y" text-anchor="middle" fill="#e5e7eb" font-size="14">
+  <tspan x="CENTER_X" dy="0">This is the first line</tspan>
+  <tspan x="CENTER_X" dy="1.2em">This is the second</tspan>
+</text>
+Under no circumstances may any text visually overflow or extend outside its shape.
+
 Styling (match the current HashFlow.AI UI):
 
 Wrap everything in a single outer div:
@@ -73,10 +88,8 @@ Inside, include one <svg> such as:
 
 Use a dark theme with neon accents:
 
-Node fill: #020617 or #0f172a
-
+Node fill: #0f172a
 Node stroke and arrows: #22d3ee
-
 Text: #e5e7eb
 
 Ensure shapes and text are large enough to be clearly readable in the canvas.
