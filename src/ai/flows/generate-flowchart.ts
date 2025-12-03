@@ -51,7 +51,12 @@ Process → rectangles
 Decision → diamonds
 Input / Output → parallelograms
 Connect everything with arrows; label decision branches “Yes” / “No” where appropriate.
-Lay out the nodes from top to bottom, centered horizontally.
+
+Layout Rules (STRICTLY ENFORCED):
+
+1.  **Top-Down & Centered**: All nodes MUST be laid out from top to bottom. The horizontal center of EVERY node must be exactly in the middle of the SVG canvas. For a viewBox="0 0 800 600", every shape's center X-coordinate must be 400.
+2.  **Consistent Vertical Spacing**: Maintain a consistent vertical gap between each node (e.g., 60-80 pixels between the bottom of one shape and the top of the next).
+3.  **Straight Connectors**: All connecting arrows must be perfectly vertical lines, except for the "Yes" and "No" branches of a decision diamond, which can go out to the side before going down.
 
 Text wrapping (VERY IMPORTANT):
 
