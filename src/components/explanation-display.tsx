@@ -9,8 +9,8 @@ interface ExplanationDisplayProps {
 
 const LoadingMessage = () => (
     <div className="flex items-center justify-center h-full">
-        <div style={{color: '#6ee7ff', fontSize: '18px', fontWeight: 600, textAlign: 'center'}}>
-            Please wait… I'm analyzing the code logic.
+        <div style={{color: '#6ee7ff', fontSize: '18px', fontWeight: 600, textAlign: 'center', marginTop: '20px'}}>
+            ⏳ Please wait… I'm analyzing the code logic.
         </div>
     </div>
 );
