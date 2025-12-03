@@ -108,7 +108,13 @@ After the button, include this exact script block to handle the download. It is 
       const url = URL.createObjectURL(svgBlob);
 
       img.onload = function() {
-        const viewBox = svgElement.getAttribute('viewBox').split(' ');
+        const viewBoxAttr = svgElement.getAttribute('viewBox');
+        if (!viewBoxAttr) {
+            console.error('SVG viewBox attribute not found.');
+            URL.revokeObjectURL(url);
+            return;
+        }
+        const viewBox = viewBoxAttr.split(' ');
         const viewBoxWidth = parseInt(viewBox[2]);
         const viewBoxHeight = parseInt(viewBox[3]);
 
