@@ -29,40 +29,16 @@ const Placeholder = () => (
 );
 
 export default function ExplanationDisplay({ explanation, isLoading }: ExplanationDisplayProps) {
-  const renderExplanation = (text: string) => {
-    const parts = text.split(/\n{2,}(?=High-level Summary|Inputs & Outputs|Step-by-step Logic|Key Concepts \/ Patterns|Edge Cases & Potential Issues)/g).filter(part => part.trim());
-
-    if (parts.length === 0) {
-        return <p className="whitespace-pre-wrap text-sm text-muted-foreground">{text}</p>;
-    }
-    
-    return parts.map((part, index) => {
-      const firstNewlineIndex = part.indexOf('\n');
-      if (firstNewlineIndex === -1) {
-        return <p key={index} className="whitespace-pre-wrap text-sm text-muted-foreground">{part}</p>;
-      }
-      
-      const title = part.substring(0, firstNewlineIndex).trim();
-      const content = part.substring(firstNewlineIndex + 1).trim();
-
-      return (
-        <div key={index} className="mb-4 last:mb-0">
-          <h3 className="font-semibold text-base mb-2 text-primary">{title}</h3>
-          <div className="text-sm text-muted-foreground whitespace-pre-wrap" style={{ lineHeight: '1.7' }}>
-            {content}
-          </div>
-        </div>
-      );
-    });
-  };
-  
   return (
     <Card className="h-80 md:h-96 w-full bg-background/70 p-4 overflow-y-auto">
         <div className="h-full">
             {isLoading ? (
                 <LoadingSkeleton />
             ) : explanation ? (
-                renderExplanation(explanation)
+                <div 
+                  className="prose prose-sm dark:prose-invert text-left text-muted-foreground [&_h3]:text-primary [&_h3]:font-semibold [&_h3]:text-base [&_h3]:mb-2 [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1"
+                  dangerouslySetInnerHTML={{ __html: explanation }} 
+                />
             ) : (
                 <Placeholder />
             )}

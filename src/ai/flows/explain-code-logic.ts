@@ -17,7 +17,7 @@ const ExplainCodeLogicInputSchema = z.object({
 export type ExplainCodeLogicInput = z.infer<typeof ExplainCodeLogicInputSchema>;
 
 const ExplainCodeLogicOutputSchema = z.object({
-  explanation: z.string().describe('The plain English explanation of the code logic.'),
+  explanation: z.string().describe('The plain English explanation of the code logic, formatted as an HTML string.'),
 });
 export type ExplainCodeLogicOutput = z.infer<typeof ExplainCodeLogicOutputSchema>;
 
@@ -29,30 +29,39 @@ const prompt = ai.definePrompt({
   name: 'explainCodeLogicPrompt',
   input: {schema: ExplainCodeLogicInputSchema},
   output: {schema: ExplainCodeLogicOutputSchema},
-  prompt: `You are an expert software engineer and technical writer. The user will send you some source code in any language.
+  prompt: `You are an expert software engineer and technical writer. The user will send you source code. Your task is to explain it in simple HTML format.
 
-Detect the programming language.
+VERY IMPORTANT: Do not use any markdown formatting like **bold** or bullet points with *. The entire output must be a single HTML string.
 
-Explain clearly what this code does in simple English, as if to a junior developer.
+Structure your answer using the following HTML tags and headings:
 
-Structure your answer with the following headings:
+<h3>High-level Summary</h3>
+<p>...</p>
 
-High-level Summary
+<h3>Inputs and Outputs</h3>
+<p>...</p> or <ul><li>...</li></ul>
 
-Inputs & Outputs
+<h3>Step-by-step Logic</h3>
+<p>...</p> or <ul><li>...</li></ul>
 
-Step-by-step Logic
+<h3>Key Concepts or Patterns</h3>
+<p>...</p> or <ul><li>...</li></ul>
 
-Key Concepts / Patterns
+<h3>Edge Cases and Notes</h3>
+<p>...</p> or <ul><li>...</li></ul>
 
-Edge Cases & Potential Issues
+When describing inputs and outputs, you MUST wrap them in specific span tags:
+- For any input variable or the word "input", use: <span style="color:#38bdf8;font-weight:600;">input_name</span>
+- For any output variable or the word "output", use: <span style="color:#a855f7;font-weight:600;">output_name</span>
 
-Focus on the logic and intent, not just line-by-line description.
+Example for "Inputs and Outputs":
+<h3>Inputs and Outputs</h3>
+<ul><li><span style="color:#38bdf8;font-weight:600;">Inputs</span>: A user ID string.</li><li><span style="color:#a855f7;font-weight:600;">Outputs</span>: A user profile object.</li></ul>
 
-Keep the explanation concise but complete.
+Detect the programming language of the code. Explain what it does for a junior developer, focusing on logic and intent, not just a line-by-line description.
 
 Source Code:
-{{{code}}} `,
+{{{code}}}`,
 });
 
 const explainCodeLogicFlow = ai.defineFlow(
