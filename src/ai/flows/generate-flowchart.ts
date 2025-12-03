@@ -35,33 +35,23 @@ The user will send you a code snippet. You must analyze the logic and return one
 Behaviour and wiring (very important):
 
 Always assume your entire response will be set as innerHTML of the Flowchart canvas.
-
 Therefore, you must return valid, visible HTML content every time — never an empty string, never just whitespace.
-
 Do not use markdown, code fences, backticks, or any surrounding text. The response must start with <div and end with </div>.
+Your entire output must be a single self-contained HTML block that includes the SVG, a download button, and a script to make the button work.
 
 Flowchart requirements:
 
 Analyze the code and identify the main logic (for example: Fibonacci Series, Odd or Even Check, Factorial using Recursion, Binary Search, etc.).
-
-At the top of the flowchart, show a small title bar so the user immediately sees something even while the SVG loads:
-
-Inside the root <div>, add a title section like:
+At the top of the flowchart, show a small title bar:
 <div style="color:#38bdf8;font-size:18px;font-weight:700;margin-bottom:12px;text-align:center;">Flowchart: [MAIN LOGIC NAME]</div>
 
 Below that title, generate a full flowchart as inline SVG that represents the real control flow of the code:
-
 Start / End → rounded rectangles
-
 Process → rectangles
-
 Decision → diamonds
-
 Input / Output → parallelograms
-
 Connect everything with arrows; label decision branches “Yes” / “No” where appropriate.
-
-Lay out the nodes from top to bottom, centered horizontally, so it fits nicely inside the Flowchart canvas.
+Lay out the nodes from top to bottom, centered horizontally.
 
 Text wrapping (VERY IMPORTANT):
 
@@ -87,26 +77,79 @@ Inside, include one <svg> such as:
 <svg width="100%" viewBox="0 0 800 800" style="background:#020617;border-radius:16px;"> … </svg>
 
 Use a dark theme with neon accents:
-
 Node fill: #0f172a
 Node stroke and arrows: #22d3ee
 Text: #e5e7eb
 
-Ensure shapes and text are large enough to be clearly readable in the canvas.
+Download Button and Script:
+
+After the <svg> element, include this exact button:
+<button id="download-flowchart-btn" style="margin-top:15px;padding:10px 18px;border-radius:8px;background:#22d3ee;color:#000;font-weight:600;cursor:pointer;">Download Flowchart</button>
+
+After the button, include this exact script block to handle the download:
+<script>
+  (function() {
+    const button = document.getElementById('download-flowchart-btn');
+    if (!button) return;
+
+    button.addEventListener('click', function() {
+      const svgElement = button.parentElement.querySelector('svg');
+      if (!svgElement) {
+        console.error('SVG element not found for download.');
+        return;
+      }
+
+      const svgData = new XMLSerializer().serializeToString(svgElement);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = function() {
+        // Use viewBox for sizing to get the full SVG content
+        const viewBox = svgElement.getAttribute('viewBox').split(' ');
+        canvas.width = parseInt(viewBox[2]);
+        canvas.height = parseInt(viewBox[3]);
+        
+        // Fill background
+        ctx.fillStyle = svgElement.style.backgroundColor || '#020617';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        
+        const pngUrl = canvas.toDataURL('image/png');
+        
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'flowchart.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+
+      img.onerror = function(e) {
+        console.error('Image could not be loaded from SVG data.', e);
+        URL.revokeObjectURL(url);
+      };
+      
+      img.src = url;
+    });
+  })();
+<\/script>
 
 Reliability and no-error rule:
 
-You must always return a non-empty, valid HTML block containing at least a title and a simple flowchart, even if the code is short, incomplete, or ambiguous.
-
-Never return messages like “no AI model found”, “an error occurred”, “I cannot generate this”, or similar. Do not apologise or explain failures.
-
-If the code is unclear, infer a reasonable high-level flow and still generate a complete Start → End diagram.
+You must always return a non-empty, valid HTML block.
+Never return messages like “no AI model found”, “an error occurred”, or similar. Do not apologise or explain failures.
+If the code is unclear, infer a reasonable high-level flow and still generate a complete diagram.
 
 Output format (strict):
 
-One root <div> containing the title and an <svg> flowchart.
-
-No extra prose, no markdown, no comments, no surrounding explanation — only the HTML that should be rendered in the Flowchart tab.
+One root <div> containing the title, an <svg> flowchart, a <button>, and a <script>.
+No extra prose, no markdown, no comments, no surrounding explanation — only the HTML to be rendered.
 
 Source Code:
 {{{code}}}`,
