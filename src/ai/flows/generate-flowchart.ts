@@ -86,7 +86,7 @@ Download Button and Script:
 After the <svg> element, include this exact button:
 <button id="download-flowchart-btn" style="margin-top:15px;padding:10px 18px;border-radius:8px;background:#22d3ee;color:#000;font-weight:600;cursor:pointer;">Download Flowchart</button>
 
-After the button, include this exact script block to handle the download:
+After the button, include this exact script block to handle the download. It is CRITICAL that you escape the closing script tag like so: <\\/script>
 <script>
   (function() {
     const button = document.getElementById('download-flowchart-btn');
@@ -138,7 +138,7 @@ After the button, include this exact script block to handle the download:
       img.src = url;
     });
   })();
-<\/script>
+<\\/script>
 
 Reliability and no-error rule:
 
