@@ -41,6 +41,7 @@ export default function MainSection() {
   const [code, setCode] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
   const { toast } = useToast();
+  const { pending } = useFormStatus();
 
   useEffect(() => {
     if (state.error) {
@@ -109,7 +110,7 @@ export default function MainSection() {
                   explanation={state.explanation}
                   logicName={state.logicName}
                   language={state.language}
-                  isLoading={useFormStatus().pending}
+                  isLoading={pending}
                 />
               </div>
             </div>
