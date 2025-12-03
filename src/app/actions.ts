@@ -2,6 +2,7 @@
 'use server';
 
 import { explainCodeLogic } from '@/ai/flows/explain-code-logic';
+import { detectCodeLogic } from '@/ai/flows/detect-code-logic';
 import { z } from 'zod';
 
 const codeSchema = z.object({
@@ -20,10 +21,22 @@ export async function explainCodeAction(prevState: any, formData: FormData) {
   }
 
   try {
-    const result = await explainCodeLogic({ code });
-    return { explanation: result.explanation, error: null };
+    const [explanationResult, logicResult] = await Promise.all([
+      explainCodeLogic({ code }),
+      detectCodeLogic({ code }),
+    ]);
+    
+    return { 
+      explanation: explanationResult.explanation, 
+      logicName: logicResult.logicName,
+      error: null 
+    };
   } catch (error) {
     console.error('Error analyzing code:', error);
-    return { error: 'An unexpected error occurred. Please try again.', explanation: null };
+    return { 
+        error: 'An unexpected error occurred. Please try again.', 
+        explanation: null,
+        logicName: null 
+    };
   }
 }
