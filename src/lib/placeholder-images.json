@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "logo1",
+      "description": "Placeholder Company Logo 1",
+      "imageUrl": "https://images.unsplash.com/photo-1553835973-dec43bfddbeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsb2dvJTIwYnJhbmR8ZW58MHx8fHwxNzY0NzY5ODU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "logo brand"
+    },
+    {
+      "id": "logo2",
+      "description": "Placeholder Company Logo 2",
+      "imageUrl": "https://images.unsplash.com/photo-1662057168154-89300791ad6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxsb2dvJTIwdGVjaHxlbnwwfHx8fDE3NjQ2NzYxNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "logo tech"
+    },
+    {
+      "id": "logo3",
+      "description": "Placeholder Company Logo 3",
+      "imageUrl": "https://images.unsplash.com/photo-1590102426275-8d1c367070d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bG9nbyUyMHN0YXJ0dXB8ZW58MHx8fHwxNzY0NzQyMzg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "logo startup"
+    },
+    {
+      "id": "logo4",
+      "description": "Placeholder Company Logo 4",
+      "imageUrl": "https://images.unsplash.com/photo-1662057168154-89300791ad6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsb2dvJTIwZW50ZXJwcmlzZXxlbnwwfHx8fDE3NjQ3NDIzODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "logo enterprise"
+    },
+    {
+      "id": "logo5",
+      "description": "Placeholder Company Logo 5",
+      "imageUrl": "https://images.unsplash.com/photo-1760037028517-e5cc6e3ebd3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsb2dvJTIwbW9kZXJufGVufDB8fHx8MTc2NDc3Nzc2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "logo modern"
+    }
+  ]
 }
